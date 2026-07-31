@@ -24,4 +24,4 @@ jobs:
           gh release create "$TAG" ./release/* \
             --repo go2world-icu/FlClash-Publish \
             --title "$TAG" \
-            --notes "Synced from go2world-icu/FlClash $TAG"
+            --notes "Synced $TAG"
