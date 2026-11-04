@@ -8,13 +8,14 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Download release assets
+      - name: Download release assets and notes
         env:
           TAG: ${{ github.event.client_payload.tag }}
           GH_TOKEN: ${{ secrets.FlClash_AND_Publish_PAT }}
         run: |
           mkdir -p ./release
           gh release download "$TAG" --repo go2world-icu/FlClash --dir ./release
+          gh release view "$TAG" --repo go2world-icu/FlClash --json body --jq '.body' > release-notes.md
 
       - name: Create Release in FlClash-Publish
         env:
@@ -24,4 +25,4 @@ jobs:
           gh release create "$TAG" ./release/* \
             --repo go2world-icu/FlClash-Publish \
             --title "$TAG" \
-            --notes "Synced $TAG"
+            --notes-file release-notes.md
